@@ -90,6 +90,24 @@
     "device": {"name": "Pixel 8, Android 15", "profile": "pixel_8", "android_api": 35, "font_scale": 1.0, "theme": "dark"}
   },
   {
+    "id": "youssef",
+    "platform": "android",
+    "profile": "Retired, 67, from Casablanca, reads Moroccan Darija best, slow with phones, uses a big font, takes several medicines a day.",
+    "goal": "Pick Darija in the app, add his daily medicines with their times, then mark today's dose as taken. Flag any word that is not natural Darija.",
+    "locale": "ar-MA",
+    "geo": [33.5731, -7.5898],
+    "device": {"name": "Small phone, Android 11", "profile": "Nexus 5", "android_api": 30, "font_scale": 1.3, "theme": "light"}
+  },
+  {
+    "id": "nadia",
+    "platform": "android",
+    "profile": "Nurse, 41, from Rabat, reads Modern Standard Arabic, cares for her diabetic father and her son, checks that every word, number and date reads as correct Arabic.",
+    "goal": "Use the app in Arabic for herself and two family members: add the people, give each a medicine, then check the counters and the history.",
+    "locale": "ar-MA",
+    "geo": [34.0209, -6.8416],
+    "device": {"name": "Pixel 7, Android 14", "profile": "pixel_7", "android_api": 34, "font_scale": 1.0, "theme": "dark"}
+  },
+  {
     "id": "clara",
     "platform": "ios",
     "profile": "Designer, 34, notices every misaligned pixel, refuses location access.",
@@ -178,6 +196,24 @@
     "locale": "zh-CN",
     "geo": [31.2304, 121.4737],
     "device": {"simulator": "iPhone 16e", "ios": 18, "text_size": "extra-large", "theme": "light"}
+  },
+  {
+    "id": "khadija",
+    "platform": "ios",
+    "profile": "Shopkeeper, 52, from Marrakech, reads Moroccan Darija, little schooling, prefers short words and icons, small phone with big text.",
+    "goal": "Pick Darija in the app, add a medicine with the quick entry, find a pharmacy nearby, and act on a dose. Flag any word that is not natural Darija or too hard to read.",
+    "locale": "ar-MA",
+    "geo": [31.6295, -7.9811],
+    "device": {"simulator": "iPhone SE (3rd generation)", "ios": 18, "text_size": "extra-large", "theme": "light"}
+  },
+  {
+    "id": "omar",
+    "platform": "ios",
+    "profile": "Pharmacy student, 24, from Fes, reads Modern Standard Arabic, uses an iPad in dark mode, tries unusual schedules and edge cases.",
+    "goal": "Use the app in Arabic: add medicines with unusual schedules (several times a day, set days, a fixed number of days), update the stock, and check that the right-to-left layout holds on a tablet.",
+    "locale": "ar-MA",
+    "geo": [34.0181, -5.0078],
+    "device": {"simulator": "iPad mini (A17 Pro)", "ios": 18, "text_size": "large", "theme": "dark"}
   },
   {
     "id": "tom",
