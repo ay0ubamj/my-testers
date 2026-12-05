@@ -1,254 +1,362 @@
 [
   {
-    "id": "anna",
+    "id": "karim",
     "platform": "android",
-    "profile": "Retired teacher, 68, low patience with jargon, uses large text.",
-    "goal": "Create an account and set up her first item without help.",
-    "locale": "en-GB",
-    "geo": [51.5072, -0.1276],
-    "device": {"name": "Small phone, Android 11", "profile": "Nexus 5", "android_api": 30, "font_scale": 1.3, "theme": "light"}
+    "profile": "Taxi driver, 44, from Casablanca, reads Moroccan Darija, big thumbs, drives with a cheap phone on a weak 3G line.",
+    "goal": "Reach the main feature and use it twice between two fares, on a bad connection. Flag any word that is not natural Darija.",
+    "locale": "ar-MA",
+    "geo": [33.5731, -7.5898],
+    "device": {"name": "Infinix Smart 8 class (6.6 in HD+), Android 13", "profile": "pixel_6", "android_api": 33, "font_scale": 1.15, "theme": "light", "network": "flaky"}
   },
   {
-    "id": "malik",
+    "id": "fatima",
     "platform": "android",
-    "profile": "Student, 21, skips every text, taps fast, dark mode everywhere.",
-    "goal": "Reach the main feature as fast as possible, skipping optional steps.",
-    "locale": "en-US",
-    "geo": [40.7128, -74.006],
-    "device": {"name": "Pixel 7, Android 14", "profile": "pixel_7", "android_api": 34, "font_scale": 1.0, "theme": "dark"}
+    "profile": "Housekeeper, 52, from Sale, reads Moroccan Darija only, little schooling, prefers icons and short words, keeps a big font.",
+    "goal": "Understand what the app is for and finish one task without French or English. Flag every word that is too hard to read.",
+    "locale": "ar-MA",
+    "geo": [34.0531, -6.7985],
+    "device": {"name": "Tecno Spark 10 class (6.6 in), Android 12", "profile": "pixel_5", "android_api": 31, "font_scale": 1.3, "theme": "light"}
   },
   {
-    "id": "layla",
+    "id": "hamza",
     "platform": "android",
-    "profile": "Pharmacist, 39, reads Arabic, expects every screen to flow right to left.",
-    "goal": "Do the main task end to end and check that text, icons and arrows are mirrored.",
-    "locale": "ar-EG",
-    "geo": [30.0444, 31.2357],
-    "device": {"name": "Pixel 6, Android 13", "profile": "pixel_6", "android_api": 33, "font_scale": 1.15, "theme": "light"}
+    "profile": "High-school student, 17, from Tangier, reads French, mixes in Darija, skips every text and taps fast, dark mode everywhere.",
+    "goal": "Reach the main feature as fast as possible, skipping every optional step.",
+    "locale": "fr-MA",
+    "geo": [35.7595, -5.834],
+    "device": {"name": "Redmi Note 13 class (6.67 in), Android 14", "profile": "pixel_7_pro", "android_api": 34, "font_scale": 1.0, "theme": "dark"}
   },
   {
-    "id": "kenji",
+    "id": "aicha",
     "platform": "android",
-    "profile": "Office worker, 29, reads Japanese, uses the app one-handed on the train, flaky connection.",
-    "goal": "Finish the main task in short sessions, leaving the app and coming back.",
-    "locale": "ja-JP",
-    "geo": [35.6762, 139.6503],
-    "device": {"name": "Pixel 4, Android 11", "profile": "pixel_4", "android_api": 30, "font_scale": 1.0, "theme": "dark", "network": "flaky"}
+    "profile": "Nurse, 41, from Rabat, reads Modern Standard Arabic, expects every screen to flow right to left, checks every number and date.",
+    "goal": "Do the main task end to end in Arabic and check that text, icons, arrows and numbers are mirrored.",
+    "locale": "ar-MA",
+    "geo": [34.0209, -6.8416],
+    "device": {"name": "Samsung Galaxy A15 class (6.5 in), Android 14", "profile": "pixel_7", "android_api": 34, "font_scale": 1.0, "theme": "dark"}
   },
   {
-    "id": "grace",
+    "id": "said",
     "platform": "android",
-    "profile": "Retired nurse, 74, low vision, uses Android's largest font size (200%).",
-    "goal": "Read every screen and complete one task without zooming.",
-    "locale": "en-US",
-    "geo": [41.8781, -87.6298],
-    "device": {"name": "Pixel 7, Android 14, 200% font", "profile": "pixel_7", "android_api": 34, "font_scale": 2.0, "theme": "light", "increase_contrast": true}
-  },
-  {
-    "id": "lucia",
-    "platform": "android",
-    "profile": "Teacher, 47, uses the family tablet, reads Spanish.",
-    "goal": "Use the main feature on the big screen and judge whether the layout uses the space.",
-    "locale": "es-ES",
-    "geo": [40.4168, -3.7038],
-    "device": {"name": "Pixel Tablet, Android 14", "profile": "pixel_tablet", "android_api": 34, "font_scale": 1.0, "theme": "light"}
-  },
-  {
-    "id": "ravi",
-    "platform": "android",
-    "profile": "Shop owner, 44, reads Hindi, new to apps, careful with every button.",
-    "goal": "Understand what the app is for and finish one task without English.",
-    "locale": "hi-IN",
-    "geo": [28.6139, 77.209],
-    "device": {"name": "Small phone, Android 10", "profile": "Nexus 5X", "android_api": 29, "font_scale": 1.15, "theme": "light"}
-  },
-  {
-    "id": "olga",
-    "platform": "android",
-    "profile": "Translator, 36, reads Russian, spots clumsy wording and cut-off labels.",
-    "goal": "Go through every settings screen and check that each label fits.",
-    "locale": "ru-RU",
-    "geo": [55.7558, 37.6173],
-    "device": {"name": "Pixel 5, Android 12", "profile": "pixel_5", "android_api": 31, "font_scale": 1.0, "theme": "dark"}
-  },
-  {
-    "id": "felipe",
-    "platform": "android",
-    "profile": "Delivery rider, 27, reads Portuguese, red-green color blind, cheap phone, taps fast between deliveries.",
-    "goal": "Get to the main feature as fast as possible and use it twice in a row.",
-    "locale": "pt-BR",
-    "geo": [-23.5505, -46.6333],
-    "device": {"name": "Pixel 3a, Android 12", "profile": "pixel_3a", "android_api": 31, "font_scale": 1.15, "theme": "light", "color_filter": "deuteranopia"}
-  },
-  {
-    "id": "mehmet",
-    "platform": "android",
-    "profile": "Engineer, 33, reads Turkish, types names with İ, ş and ğ, tries odd input.",
-    "goal": "Fill every text field with Turkish characters, emoji and very long text.",
-    "locale": "tr-TR",
-    "geo": [41.0082, 28.9784],
-    "device": {"name": "Pixel 8, Android 15", "profile": "pixel_8", "android_api": 35, "font_scale": 1.0, "theme": "dark"}
+    "profile": "Retired farmer, 71, from Beni Mellal, Darija only, low vision, uses the largest Android font and high contrast, slow with phones.",
+    "goal": "Read every screen and complete one task without zooming and without help.",
+    "locale": "ar-MA",
+    "geo": [32.3373, -6.3498],
+    "device": {"name": "Small 5-inch phone, Android 11, 200% font", "profile": "Nexus 5", "android_api": 30, "font_scale": 2.0, "theme": "light", "increase_contrast": true}
   },
   {
     "id": "youssef",
     "platform": "android",
-    "profile": "Retired, 67, from Casablanca, reads Moroccan Darija best, slow with phones, uses a big font, takes several medicines a day.",
-    "goal": "Pick Darija in the app, add his daily medicines with their times, then mark today's dose as taken. Flag any word that is not natural Darija.",
+    "profile": "Grocery shop owner in Derb Sultan, 35, Casablanca, reads Darija and some French, serves customers while using the phone.",
+    "goal": "Finish the main task in short bursts, leaving the app and coming back each time.",
     "locale": "ar-MA",
     "geo": [33.5731, -7.5898],
-    "device": {"name": "Small phone, Android 11", "profile": "Nexus 5", "android_api": 30, "font_scale": 1.3, "theme": "light"}
+    "device": {"name": "Oppo A78 class (6.56 in), Android 13", "profile": "pixel_6_pro", "android_api": 33, "font_scale": 1.15, "theme": "light"}
   },
   {
-    "id": "nadia",
+    "id": "salma",
     "platform": "android",
-    "profile": "Nurse, 41, from Rabat, reads Modern Standard Arabic, cares for her diabetic father and her son, checks that every word, number and date reads as correct Arabic.",
-    "goal": "Use the app in Arabic for herself and two family members: add the people, give each a medicine, then check the counters and the history.",
-    "locale": "ar-MA",
-    "geo": [34.0209, -6.8416],
-    "device": {"name": "Pixel 7, Android 14", "profile": "pixel_7", "android_api": 34, "font_scale": 1.0, "theme": "dark"}
-  },
-  {
-    "id": "clara",
-    "platform": "ios",
-    "profile": "Designer, 34, notices every misaligned pixel, refuses location access.",
-    "goal": "Explore the app and judge whether it is worth paying for.",
-    "locale": "fr-FR",
-    "geo": [48.8566, 2.3522],
-    "device": {"simulator": "iPhone SE (3rd generation)", "ios": 18, "text_size": "large", "theme": "light"}
-  },
-  {
-    "id": "jonas",
-    "platform": "ios",
-    "profile": "Engineer, 45, uses an iPad with a large accessibility text size.",
-    "goal": "Complete the main task, then try to break it with odd inputs.",
-    "locale": "de-DE",
-    "geo": [52.52, 13.405],
-    "device": {"simulator": "iPad Air 11-inch (M2)", "ios": 18, "text_size": "accessibility-extra-large", "theme": "dark"}
-  },
-  {
-    "id": "noah",
-    "platform": "ios",
-    "profile": "Sales rep, 41, big iPhone, the largest standard text size, always in a hurry.",
-    "goal": "Do the main task quickly between two meetings.",
-    "locale": "en-US",
-    "geo": [30.2672, -97.7431],
-    "device": {"simulator": "iPhone 16 Pro Max", "ios": 18, "text_size": "extra-extra-extra-large", "theme": "light"}
-  },
-  {
-    "id": "yuki",
-    "platform": "ios",
-    "profile": "Student, 20, reads Japanese, dark mode, expects a polished app.",
+    "profile": "University student, 22, from Marrakech, reads French, used to polished apps, judges the app in the first minute.",
     "goal": "Explore everything and decide whether she would recommend it to a friend.",
-    "locale": "ja-JP",
-    "geo": [34.6937, 135.5023],
-    "device": {"simulator": "iPhone 16", "ios": 18, "text_size": "medium", "theme": "dark"}
+    "locale": "fr-MA",
+    "geo": [31.6295, -7.9811],
+    "device": {"name": "Samsung Galaxy A55 class (6.6 in), Android 15", "profile": "pixel_8", "android_api": 35, "font_scale": 1.0, "theme": "dark"}
   },
   {
-    "id": "amira",
-    "platform": "ios",
-    "profile": "Product manager, 31, reads Arabic, expects a mirrored right-to-left layout.",
-    "goal": "Complete the main task and check that navigation, icons and numbers read right to left.",
-    "locale": "ar-SA",
-    "geo": [24.7136, 46.6753],
-    "device": {"simulator": "iPhone 16 Pro", "ios": 18, "text_size": "large", "theme": "light"}
-  },
-  {
-    "id": "mateo",
-    "platform": "ios",
-    "profile": "Musician, 26, reads Spanish, holds an iPad mini in one hand.",
-    "goal": "Use the main feature, leave the app in the middle of it, then come back.",
-    "locale": "es-MX",
-    "geo": [19.4326, -99.1332],
-    "device": {"simulator": "iPad mini (A17 Pro)", "ios": 18, "text_size": "large", "theme": "light"}
-  },
-  {
-    "id": "sven",
-    "platform": "ios",
-    "profile": "Retired engineer, 80, reads Swedish, the largest accessibility text on a small iPhone.",
-    "goal": "Complete one task: every button must stay readable and reachable.",
-    "locale": "sv-SE",
-    "geo": [59.3293, 18.0686],
-    "device": {"simulator": "iPhone SE (3rd generation)", "ios": 18, "text_size": "accessibility-extra-extra-extra-large", "theme": "dark", "increase_contrast": true, "reduce_motion": true}
-  },
-  {
-    "id": "giulia",
-    "platform": "ios",
-    "profile": "Lawyer, 55, reads Italian, larger accessibility text, reads every word.",
-    "goal": "Read every screen, including the fine print, and check that no text is cut off.",
-    "locale": "it-IT",
-    "geo": [41.9028, 12.4964],
-    "device": {"simulator": "iPhone 16 Plus", "ios": 18, "text_size": "accessibility-medium", "theme": "light"}
-  },
-  {
-    "id": "minjun",
-    "platform": "ios",
-    "profile": "Architect, 33, reads Korean, big iPad with small text, likes dense layouts.",
-    "goal": "Use the app on the big screen and report wasted space or stretched layouts.",
-    "locale": "ko-KR",
-    "geo": [37.5665, 126.978],
-    "device": {"simulator": "iPad Pro 13-inch (M4)", "ios": 18, "text_size": "small", "theme": "dark"}
-  },
-  {
-    "id": "wei",
-    "platform": "ios",
-    "profile": "Accountant, 45, reads Simplified Chinese, careful, checks every number.",
-    "goal": "Complete the main task and check translations, dates and number formats.",
-    "locale": "zh-CN",
-    "geo": [31.2304, 121.4737],
-    "device": {"simulator": "iPhone 16e", "ios": 18, "text_size": "extra-large", "theme": "light"}
+    "id": "abdellah",
+    "platform": "android",
+    "profile": "Construction foreman, 48, from Agadir, reads Darija, red-green color blind, old cheap phone, dusty screen and quick taps.",
+    "goal": "Complete the main task and report anything he can only tell apart by color.",
+    "locale": "ar-MA",
+    "geo": [30.4278, -9.5981],
+    "device": {"name": "Redmi 9A class (entry), Android 12", "profile": "pixel_3a", "android_api": 31, "font_scale": 1.15, "theme": "light", "color_filter": "deuteranopia"}
   },
   {
     "id": "khadija",
-    "platform": "ios",
-    "profile": "Shopkeeper, 52, from Marrakech, reads Moroccan Darija, little schooling, prefers short words and icons, small phone with big text.",
-    "goal": "Pick Darija in the app, add a medicine with the quick entry, find a pharmacy nearby, and act on a dose. Flag any word that is not natural Darija or too hard to read.",
+    "platform": "android",
+    "profile": "Teacher, 57, from Fes, reads Arabic and French, uses the family tablet in the evening, reads every word.",
+    "goal": "Use the main feature on the big screen and judge whether the layout uses the space, in Arabic.",
     "locale": "ar-MA",
-    "geo": [31.6295, -7.9811],
-    "device": {"simulator": "iPhone SE (3rd generation)", "ios": 18, "text_size": "extra-large", "theme": "light"}
+    "geo": [34.0181, -5.0078],
+    "device": {"name": "Samsung Galaxy Tab A9+ class (11 in), Android 14", "profile": "pixel_tablet", "android_api": 34, "font_scale": 1.15, "theme": "light"}
+  },
+  {
+    "id": "mehdi",
+    "platform": "android",
+    "profile": "Software engineer, 29, from Casablanca, reads English, big flagship phone, small text, tries odd inputs on purpose.",
+    "goal": "Complete the main task, then try to break it with very long text, emoji and fast double taps.",
+    "locale": "en-US",
+    "geo": [33.5731, -7.5898],
+    "device": {"name": "Galaxy S24 Ultra class (6.8 in), Android 16", "profile": "pixel_8_pro", "android_api": 36, "font_scale": 0.85, "theme": "dark"}
+  },
+  {
+    "id": "zineb",
+    "platform": "android",
+    "profile": "Pharmacist, 33, from Oujda, reads Modern Standard Arabic, careful with every button, often on a slow line at the counter.",
+    "goal": "Do the main task in Arabic on a slow connection: report spinners that never stop and actions with no feedback.",
+    "locale": "ar-MA",
+    "geo": [34.6814, -1.9086],
+    "device": {"name": "Huawei nova class (6.4 in), Android 11", "profile": "pixel_4", "android_api": 30, "font_scale": 1.0, "theme": "light", "network": "slow"}
+  },
+  {
+    "id": "rachid",
+    "platform": "android",
+    "profile": "Delivery rider, 26, from Rabat, reads Darija and French, holds an old small phone one-handed between two drops.",
+    "goal": "Get to the main feature as fast as possible and use it one-handed, reporting anything out of thumb reach.",
+    "locale": "fr-MA",
+    "geo": [34.0209, -6.8416],
+    "device": {"name": "Old small Samsung J class (5.2 in), Android 10", "profile": "Nexus 5X", "android_api": 29, "font_scale": 1.0, "theme": "light"}
   },
   {
     "id": "omar",
+    "platform": "android",
+    "profile": "Business consultant, 36, from Casablanca, reads French and English, folds and unfolds his phone while working.",
+    "goal": "Start the main task on the small screen, unfold mid-way, and check that nothing is lost or cut off.",
+    "locale": "fr-MA",
+    "geo": [33.5731, -7.5898],
+    "device": {"name": "Galaxy Z Fold class (foldable), Android 14", "profile": "pixel_fold", "android_api": 34, "font_scale": 1.0, "theme": "dark"}
+  },
+  {
+    "id": "ghita",
+    "platform": "android",
+    "profile": "Call-center agent, 24, from Tangier, reads French, bigger text on a cheap large-screen phone, types fast with accents.",
+    "goal": "Fill every text field with French accents, emoji and very long text, and check that no label is cut off.",
+    "locale": "fr-MA",
+    "geo": [35.7595, -5.834],
+    "device": {"name": "Samsung Galaxy A05 class (6.7 in HD+), Android 14", "profile": "Nexus 6", "android_api": 34, "font_scale": 1.3, "theme": "light"}
+  },
+  {
+    "id": "bouchra",
+    "platform": "android",
+    "profile": "Association volunteer, 49, from Laayoune, reads Arabic and Darija, shares a cheap 10-inch tablet with the whole office.",
+    "goal": "Use the app in Arabic on the cheap big screen and report wasted space, stretched layouts and slow screens.",
+    "locale": "ar-MA",
+    "geo": [27.1253, -13.1625],
+    "device": {"name": "Cheap 10-inch Android tablet, Android 10", "profile": "Nexus 10", "android_api": 29, "font_scale": 1.15, "theme": "light"}
+  },
+  {
+    "id": "hassan",
+    "platform": "android",
+    "profile": "Barber, 39, from Khouribga, reads Darija, phone on the shelf between two customers, wet hands and quick taps.",
+    "goal": "Finish the main task in three short visits, leaving the app each time, and report anything he has to redo.",
+    "locale": "ar-MA",
+    "geo": [32.8811, -6.9063],
+    "device": {"name": "Samsung Galaxy A06 class (6.7 in HD+), Android 12L", "profile": "pixel_6", "android_api": 32, "font_scale": 1.15, "theme": "dark"}
+  },
+  {
+    "id": "naima",
+    "platform": "android",
+    "profile": "Fruit stall vendor at the souk, 46, from Safi, reads Darija with difficulty, very large font, follows icons more than words.",
+    "goal": "Reach the main feature with no reading beyond short words, and flag every screen she cannot act on from the icons alone.",
+    "locale": "ar-MA",
+    "geo": [32.2994, -9.2372],
+    "device": {"name": "Entry Android phone (5.5 in), Android 11, 180% font", "profile": "pixel_3", "android_api": 30, "font_scale": 1.8, "theme": "light"}
+  },
+  {
+    "id": "ilham",
+    "platform": "android",
+    "profile": "Hotel receptionist, 28, from Chefchaouen, reads French and English, switches language all day for guests.",
+    "goal": "Do the main task in French, then change the app language to English mid-way and check nothing is lost or half-translated.",
+    "locale": "fr-MA",
+    "geo": [35.1714, -5.2697],
+    "device": {"name": "Huawei Y9 class (5.7 in), Android 13", "profile": "Nexus 6P", "android_api": 33, "font_scale": 1.0, "theme": "dark"}
+  },
+  {
+    "id": "jalil",
+    "platform": "android",
+    "profile": "Fisherman, 51, from Essaouira, reads Darija, red color blind (protanopia), rugged cheap phone, bright sunlight.",
+    "goal": "Complete the main task and report anything that is only marked by a red or green color.",
+    "locale": "ar-MA",
+    "geo": [31.5085, -9.7595],
+    "device": {"name": "Rugged entry phone (6.1 in), Android 12", "profile": "pixel_4", "android_api": 31, "font_scale": 1.15, "theme": "light", "color_filter": "protanopia"}
+  },
+  {
+    "id": "samira",
+    "platform": "android",
+    "profile": "Bank clerk, 35, from Casablanca, reads French, blue-yellow color blind (tritanopia), checks every amount twice.",
+    "goal": "Go through the main task and every screen with numbers or status colors, and report what she cannot tell apart.",
+    "locale": "fr-MA",
+    "geo": [33.5731, -7.5898],
+    "device": {"name": "Samsung Galaxy A55 class (6.6 in), Android 15", "profile": "pixel_8", "android_api": 35, "font_scale": 1.0, "theme": "light", "color_filter": "tritanopia"}
+  },
+  {
+    "id": "tijani",
+    "platform": "android",
+    "profile": "Retired post office clerk, 66, from Taza, reads Modern Standard Arabic, bigger font, reads every line before tapping.",
+    "goal": "Read every screen in Arabic at 150% font and report each label, button or table that no longer fits.",
+    "locale": "ar-MA",
+    "geo": [34.21, -4.0094],
+    "device": {"name": "Older Android phone (5 in), Android 11, 150% font", "profile": "pixel_2", "android_api": 30, "font_scale": 1.5, "theme": "light"}
+  },
+  {
+    "id": "wafaa",
+    "platform": "android",
+    "profile": "Mother of four at home, 31, near Errachidia, speaks Tachelhit at home and reads Darija slowly, shares a cheap 7-inch tablet with her children, weak rural signal.",
+    "goal": "Complete the main task on a weak signal and report every screen that leaves her waiting with no message.",
+    "locale": "ar-MA",
+    "geo": [31.9314, -4.4247],
+    "device": {"name": "Cheap 7-inch Android tablet, Android 10", "profile": "Nexus 7", "android_api": 29, "font_scale": 1.3, "theme": "light", "network": "flaky"}
+  },
+  {
+    "id": "anouar",
+    "platform": "android",
+    "profile": "Motorbike mechanic, 23, from Nador, reads Darija and some French, cracked small screen, keeps the font small to fit more, taps very fast.",
+    "goal": "Reach the main feature as fast as possible at the smallest font and report every target too small to hit.",
+    "locale": "ar-MA",
+    "geo": [35.1688, -2.9335],
+    "device": {"name": "Cracked small phone (4.7 in), Android 10, 80% font", "profile": "Nexus 4", "android_api": 29, "font_scale": 0.8, "theme": "dark"}
+  },
+  {
+    "id": "sanae",
+    "platform": "android",
+    "profile": "Lawyer, 49, from Rabat, reads French and Modern Standard Arabic, reads the fine print, newest Android, bigger font.",
+    "goal": "Read every screen including legal and settings text, in French and in Arabic, and report wording that is unclear or untranslated.",
+    "locale": "fr-MA",
+    "geo": [34.0209, -6.8416],
+    "device": {"name": "Samsung Galaxy S25 class (6.2 in), Android 16", "profile": "pixel_6", "android_api": 36, "font_scale": 1.3, "theme": "light"}
+  },
+  {
+    "id": "driss",
+    "platform": "android",
+    "profile": "Government clerk, 58, from El Jadida, reads Modern Standard Arabic and French, office tablet on a slow connection, methodical.",
+    "goal": "Do the main task in Arabic on the office tablet over a slow line, and report every action that gives no feedback.",
+    "locale": "ar-MA",
+    "geo": [33.2316, -8.5007],
+    "device": {"name": "Office 9.7-inch Android tablet, Android 11", "profile": "pixel_c", "android_api": 30, "font_scale": 1.15, "theme": "light", "network": "slow"}
+  },
+  {
+    "id": "yasmine",
     "platform": "ios",
-    "profile": "Pharmacy student, 24, from Fes, reads Modern Standard Arabic, uses an iPad in dark mode, tries unusual schedules and edge cases.",
-    "goal": "Use the app in Arabic: add medicines with unusual schedules (several times a day, set days, a fixed number of days), update the stock, and check that the right-to-left layout holds on a tablet.",
+    "profile": "Marketing manager, 31, from Casablanca, reads French, notices every misaligned pixel, refuses location access.",
+    "goal": "Explore the app and judge whether it is worth paying for.",
+    "locale": "fr-MA",
+    "geo": [33.5731, -7.5898],
+    "device": {"simulator": "iPhone 15", "ios": 18, "text_size": "large", "theme": "light"}
+  },
+  {
+    "id": "anas",
+    "platform": "ios",
+    "profile": "Pharmacy student, 24, from Fes, reads Modern Standard Arabic, uses an iPad in dark mode, tries unusual cases on purpose.",
+    "goal": "Use the app in Arabic with unusual inputs and check that the right-to-left layout holds on a tablet.",
     "locale": "ar-MA",
     "geo": [34.0181, -5.0078],
     "device": {"simulator": "iPad mini (A17 Pro)", "ios": 18, "text_size": "large", "theme": "dark"}
   },
   {
-    "id": "tom",
-    "platform": "web",
-    "profile": "Plumber, 46, checks websites on an old small iPhone between jobs, has little time.",
-    "goal": "Find out what the site offers and how to get in touch, in under two minutes.",
+    "id": "laila",
+    "platform": "ios",
+    "profile": "Doctor, 46, from Rabat, reads French and Arabic, big iPhone with the largest standard text size, always in a hurry.",
+    "goal": "Do the main task quickly between two patients, with no screen reread.",
+    "locale": "fr-MA",
+    "geo": [34.0209, -6.8416],
+    "device": {"simulator": "iPhone 16 Pro Max", "ios": 18, "text_size": "extra-extra-extra-large", "theme": "light"}
+  },
+  {
+    "id": "brahim",
+    "platform": "ios",
+    "profile": "Retired civil servant, 73, from Marrakech, Darija only, the largest accessibility text on a small iPhone, high contrast, dislikes animations.",
+    "goal": "Complete one task: every button must stay readable and reachable. Flag any word that is not natural Darija.",
+    "locale": "ar-MA",
+    "geo": [31.6295, -7.9811],
+    "device": {"simulator": "iPhone SE (3rd generation)", "ios": 18, "text_size": "accessibility-extra-extra-extra-large", "theme": "dark", "increase_contrast": true, "reduce_motion": true}
+  },
+  {
+    "id": "sofia",
+    "platform": "ios",
+    "profile": "Architect, 34, from Casablanca, reads English, big iPad with small text, likes dense layouts.",
+    "goal": "Use the app on the big screen and report wasted space or stretched layouts.",
+    "locale": "en-US",
+    "geo": [33.5731, -7.5898],
+    "device": {"simulator": "iPad Pro 13-inch (M4)", "ios": 18, "text_size": "small", "theme": "dark"}
+  },
+  {
+    "id": "imane",
+    "platform": "ios",
+    "profile": "Primary school teacher, 39, from Agadir, reads Modern Standard Arabic, larger text, reads every word including the fine print.",
+    "goal": "Read every screen in Arabic and check that nothing is cut off and that dates and numbers read correctly.",
+    "locale": "ar-MA",
+    "geo": [30.4278, -9.5981],
+    "device": {"simulator": "iPhone 16e", "ios": 18, "text_size": "extra-large", "theme": "light"}
+  },
+  {
+    "id": "othmane",
+    "platform": "ios",
+    "profile": "Startup founder, 28, from Rabat, reads English and French, dark mode, expects a polished app and judges it fast.",
+    "goal": "Complete the main task, then look for anything that feels unfinished or slow.",
     "locale": "en-GB",
-    "geo": [51.5072, -0.1276],
-    "device": {"name": "iPhone SE, Safari (WebKit)", "emulate": "iPhone SE", "theme": "light"}
+    "geo": [34.0209, -6.8416],
+    "device": {"simulator": "iPhone 16", "ios": 18, "text_size": "medium", "theme": "dark"}
   },
   {
-    "id": "amelie",
-    "platform": "web",
-    "profile": "Night nurse, 34, reads French, browses in dark mode with one hand.",
-    "goal": "Understand the main offer and compare the options before deciding.",
-    "locale": "fr-FR",
-    "geo": [45.764, 4.8357],
-    "device": {"name": "Pixel 7, Chrome (Chromium)", "emulate": "Pixel 7", "theme": "dark"}
+    "id": "malika",
+    "platform": "ios",
+    "profile": "Caregiver at home, 55, from Tetouan, reads Darija, older iPhone kept for years, larger accessibility text, low patience with jargon.",
+    "goal": "Create an account and set up her first item without help. Flag every screen where she does not know what to tap.",
+    "locale": "ar-MA",
+    "geo": [35.5785, -5.3684],
+    "device": {"simulator": "iPhone 11", "ios": 18, "text_size": "accessibility-medium", "theme": "light"}
   },
   {
-    "id": "lena",
-    "platform": "web",
-    "profile": "Architect, 52, reads German, gets dizzy from moving pages, reduced motion on.",
-    "goal": "Read the main pages fully, legal pages included, and check that nothing moves on its own.",
-    "locale": "de-DE",
-    "geo": [52.52, 13.405],
-    "device": {"name": "iPhone 15 Pro Max, Safari (WebKit)", "emulate": "iPhone 15 Pro Max", "theme": "light", "reduce_motion": true}
+    "id": "nabil",
+    "platform": "ios",
+    "profile": "Lycee teacher, 44, from Meknes, reads French, uses an iPad with a keyboard case, checks wording and spelling closely.",
+    "goal": "Go through every settings screen in French and check that each label fits and reads naturally.",
+    "locale": "fr-MA",
+    "geo": [33.8935, -5.5473],
+    "device": {"simulator": "iPad Air 11-inch (M2)", "ios": 18, "text_size": "large", "theme": "light"}
   },
   {
-    "id": "arjun",
-    "platform": "web",
-    "profile": "Student, 20, impatient, taps the first thing that looks clickable, increased contrast on.",
-    "goal": "Reach the main action of the site as fast as possible and report what slows him down.",
-    "locale": "en-IN",
-    "geo": [12.9716, 77.5946],
-    "device": {"name": "Galaxy S24, Chrome (Chromium)", "emulate": "Galaxy S24", "theme": "light", "increase_contrast": true}
+    "id": "soukaina",
+    "platform": "ios",
+    "profile": "Dentist, 37, from Casablanca, reads French, red-green color blind (deuteranopia), larger text, works between patients.",
+    "goal": "Complete the main task and report every state shown only by color or by a red and green pair.",
+    "locale": "fr-MA",
+    "geo": [33.5731, -7.5898],
+    "device": {"simulator": "iPhone 15 Pro", "ios": 18, "text_size": "extra-extra-large", "theme": "light", "color_filter": "deuteranopia"}
+  },
+  {
+    "id": "ayoub",
+    "platform": "ios",
+    "profile": "Engineering student, 19, from Rabat, reads English, smallest text on the smallest iPhone, dark mode, skips every explanation.",
+    "goal": "Reach the main feature with no reading, at the smallest text size, and report anything cramped or unreadable.",
+    "locale": "en-US",
+    "geo": [34.0209, -6.8416],
+    "device": {"simulator": "iPhone 13 mini", "ios": 18, "text_size": "extra-small", "theme": "dark"}
+  },
+  {
+    "id": "habiba",
+    "platform": "ios",
+    "profile": "Retired teacher, 68, from Marrakech, reads Modern Standard Arabic, accessibility text with increased contrast on a basic iPad, low patience with jargon.",
+    "goal": "Set up her first item in Arabic on the tablet without help, and flag every word she does not understand.",
+    "locale": "ar-MA",
+    "geo": [31.6295, -7.9811],
+    "device": {"simulator": "iPad (10th generation)", "ios": 18, "text_size": "accessibility-large", "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "mounir",
+    "platform": "ios",
+    "profile": "Ride-hailing driver, 42, from Casablanca, reads Darija, accessibility text on an older small iPhone, animations make him lose his place.",
+    "goal": "Do the main task at a red light: large text, no animation, every button within one thumb. Flag any word that is not natural Darija.",
+    "locale": "ar-MA",
+    "geo": [33.5731, -7.5898],
+    "device": {"simulator": "iPhone SE (2nd generation)", "ios": 18, "text_size": "accessibility-extra-large", "theme": "light", "reduce_motion": true}
+  },
+  {
+    "id": "rim",
+    "platform": "ios",
+    "profile": "Pediatrician, 44, from Tangier, reads French and Arabic, very large accessibility text on a big iPad in dark mode.",
+    "goal": "Complete the main task at a very large accessibility size on a tablet and report every screen that breaks or scrolls twice.",
+    "locale": "fr-MA",
+    "geo": [35.7595, -5.834],
+    "device": {"simulator": "iPad Air 13-inch (M2)", "ios": 18, "text_size": "accessibility-extra-extra-large", "theme": "dark"}
+  },
+  {
+    "id": "jawad",
+    "platform": "ios",
+    "profile": "Electronics shop owner, 31, from Agadir, reads Darija and English, red color blind (protanopia), judges an app in one minute.",
+    "goal": "Explore the app, complete one task, and report anything he cannot tell apart or that looks unfinished.",
+    "locale": "en-GB",
+    "geo": [30.4278, -9.5981],
+    "device": {"simulator": "iPhone 14", "ios": 18, "text_size": "large", "theme": "dark", "color_filter": "protanopia"}
   }
 ]

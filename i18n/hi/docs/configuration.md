@@ -4,7 +4,7 @@
 
 ```bash
 gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
-  -f android_personas=anna,malik -f ios_personas=clara,jonas
+  -f android_personas=karim,aicha -f ios_personas=yasmine,brahim
 ```
 
 | इनपुट | |
@@ -14,7 +14,7 @@ gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
 | `android_personas`, `ios_personas` | [personas.json](../../../personas.json) से ids, हर फ़ोन पर एक, या `all`, या कोई platform छोड़ना हो तो `none`। 20 तैयार हैं: 14 भाषाएँ, दाएँ से बाएँ, टैबलेट, छोटे से सबसे बड़े accessibility साइज़ तक टेक्स्ट, बढ़ा contrast, घटा motion, रंग-अंधता का filter और बिगड़ता नेटवर्क |
 | `brief` | एजेंट के निर्देश: घूमने के लिए [AGENT_BRIEF.md](../../../AGENT_BRIEF.md), सुधार रिपोर्ट के लिए [briefs/improve.md](../../../briefs/improve.md), [डैशबोर्ड](../../../docs/dashboard.md) के नक्शे के लिए हर स्क्रीन ढूँढने वाला [briefs/map.md](../../../briefs/map.md), या किसी एक फ़ीचर के लिए अपना |
 | `bug_report` | घूमने की जगह दोहराने को एक बग: एक issue (`owner/repo#123` या उसका URL) या चरणों का टेक्स्ट। हर एजेंट उसे अपने ही डिवाइस पर चलाता है ([briefs/reproduce.md](../../../briefs/reproduce.md)) |
-| `web_personas`, `web_url` | web personas की ids (`tom`, `amelie`, `lena`, `arjun`), `all`, या `none` (डिफ़ॉल्ट), और जिस साइट को टेस्ट करना है उसका पता। बाकी platforms अपने डिफ़ॉल्ट पर रहते हैं, इसलिए सिर्फ़ web वाले रन के लिए `android_personas=none` और `ios_personas=none` रखें। |
+| `web_personas`, `web_url` | web personas की ids, `all`, या `none` (डिफ़ॉल्ट), और जिस साइट को टेस्ट करना है उसका पता। बाकी platforms अपने डिफ़ॉल्ट पर रहते हैं, इसलिए सिर्फ़ web वाले रन के लिए `android_personas=none` और `ios_personas=none` रखें। |
 | `model`, `llm_base_url` | डिफ़ॉल्ट `sonnet`, कम खर्च के लिए `haiku`, या कोई भी Anthropic-compatible API जिसकी key `LLM_API_KEY` secret में हो ([docs/cheaper-models.md](../../../docs/cheaper-models.md)) |
 | `framework` | `auto` (डिफ़ॉल्ट) या नीचे के frameworks में से एक ज़बरदस्ती |
 | `android_build` + `apk_path`, `ios_build` + `ios_app_path` | आपका अपना build कमांड, या पहले से बने ऐप का download (रास्ते `app_dir` से गिने जाते हैं) |

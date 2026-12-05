@@ -50,7 +50,7 @@ bash scripts/collect.sh <run id>      # レポートを復号して重複をま�
 
 ```bash
 gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
-  -f android_personas=anna,malik -f ios_personas=clara,jonas
+  -f android_personas=karim,aicha -f ios_personas=yasmine,brahim
 ```
 
 または、Claude にあなたのアプリ用のセットアップを任せることもできます：

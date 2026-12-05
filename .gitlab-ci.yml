@@ -68,7 +68,7 @@ android-testers:
     APP_DIR: demo-app
     FRAMEWORK: auto
     APP_ID: com.example.tinytodo
-    PERSONA: anna
+    PERSONA: karim
     BRIEF: AGENT_BRIEF.md
     MODEL: sonnet
     BLOCK_HOSTS: app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com

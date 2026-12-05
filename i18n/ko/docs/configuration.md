@@ -4,7 +4,7 @@
 
 ```bash
 gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
-  -f android_personas=anna,malik -f ios_personas=clara,jonas
+  -f android_personas=karim,aicha -f ios_personas=yasmine,brahim
 ```
 
 | 입력 | |
@@ -14,7 +14,7 @@ gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
 | `android_personas`, `ios_personas` | [personas.json](../../../personas.json)의 ID, 각각 휴대폰 한 대, `all`, 또는 플랫폼을 건너뛰려면 `none`. 20개 준비됨: 언어 14개, 오른쪽에서 왼쪽으로 쓰는 언어, 태블릿, 가장 작은 글자부터 가장 큰 접근성 크기까지, 높은 대비, 동작 줄이기, 색각 이상 필터, 불안정한 네트워크 |
 | `brief` | 에이전트 지침: 탐색에는 [AGENT_BRIEF.md](../../../AGENT_BRIEF.md), 개선 보고서에는 [briefs/improve.md](../../../briefs/improve.md), [대시보드](../../../docs/dashboard.md) 지도에 모든 화면을 담으려면 [briefs/map.md](../../../briefs/map.md), 또는 한 기능에 대한 직접 작성한 지침 |
 | `bug_report` | 탐색 대신 재현할 버그: 이슈(`owner/repo#123` 또는 그 URL) 또는 단계를 텍스트로. 각 에이전트가 자신의 기기에서 이를 따릅니다([briefs/reproduce.md](../../../briefs/reproduce.md)) |
-| `web_personas`, `web_url` | 웹 페르소나 ID(`tom`, `amelie`, `lena`, `arjun`), `all`, 또는 `none`(기본값), 그리고 테스트할 사이트 주소. 다른 플랫폼은 기본값을 유지하므로 웹만 실행하려면 `android_personas=none`, `ios_personas=none`으로 설정하세요. |
+| `web_personas`, `web_url` | 웹 페르소나 ID, `all`, 또는 `none`(기본값), 그리고 테스트할 사이트 주소. 다른 플랫폼은 기본값을 유지하므로 웹만 실행하려면 `android_personas=none`, `ios_personas=none`으로 설정하세요. |
 | `model`, `llm_base_url` | 기본값은 `sonnet`, 비용을 줄이려면 `haiku`, 또는 `LLM_API_KEY` 시크릿에 키를 넣은 Anthropic 호환 API([docs/cheaper-models.md](../../../docs/cheaper-models.md)) |
 | `framework` | `auto`(기본값) 또는 아래 프레임워크 중 하나를 강제로 사용 |
 | `android_build` + `apk_path`, `ios_build` + `ios_app_path` | 직접 작성한 빌드 명령, 또는 미리 빌드된 앱 다운로드(경로는 `app_dir` 기준) |

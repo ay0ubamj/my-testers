@@ -1,4 +1,5 @@
 """scripts/matrix.py (one job per persona), personas.json, and the workflow that reads both."""
+import collections
 import json
 import os
 import re
@@ -18,6 +19,31 @@ IOS_TEXT_SIZES = {"extra-small", "small", "medium", "large", "extra-large", "ext
                   "accessibility-extra-extra-extra-large"}
 COLOR_FILTERS = ("protanopia", "deuteranopia", "tritanopia")
 NETWORK_CONDITIONS = ("slow", "flaky")
+# Locales of the Moroccan persona set: Darija and Modern Standard Arabic share ar-MA
+# (there is no code for Darija), French as used in Morocco, and English.
+LOCALES = {"ar-MA", "fr-MA", "en-US", "en-GB"}
+# Morocco with Western Sahara, where Laayoune and Dakhla sit
+MOROCCO = {"lat": (20.5, 36.1), "lon": (-17.3, -0.8)}
+# `avdmanager list device -c` ids. An unknown one is not an error: the workflow falls back
+# to pixel_6 and only says so in the job summary, so a typo would silently change the screen.
+ANDROID_PROFILES = {
+    "Nexus 4", "Nexus 5", "Nexus 5X", "Nexus 6", "Nexus 6P", "Nexus 7", "Nexus 9", "Nexus 10",
+    "pixel", "pixel_2", "pixel_3", "pixel_3a", "pixel_4", "pixel_4a", "pixel_5", "pixel_6",
+    "pixel_6_pro", "pixel_7", "pixel_7_pro", "pixel_8", "pixel_8_pro", "pixel_9", "pixel_9_pro",
+    "pixel_c", "pixel_fold", "pixel_tablet", "small_phone", "medium_phone", "medium_tablet",
+}
+# Simulator models of the Xcode the macos-15 runner picks. An unknown one is not an error either:
+# scripts/ios/create_sim.py falls back to the newest model of the same family.
+IOS_MODELS = {
+    "iPhone SE (2nd generation)", "iPhone SE (3rd generation)", "iPhone 11", "iPhone 12",
+    "iPhone 13 mini", "iPhone 13", "iPhone 14", "iPhone 14 Plus", "iPhone 15", "iPhone 15 Plus",
+    "iPhone 15 Pro", "iPhone 15 Pro Max", "iPhone 16e", "iPhone 16", "iPhone 16 Plus",
+    "iPhone 16 Pro", "iPhone 16 Pro Max", "iPad (10th generation)", "iPad mini (A17 Pro)",
+    "iPad Air 11-inch (M2)", "iPad Air 13-inch (M2)", "iPad Pro 11-inch (M4)", "iPad Pro 13-inch (M4)",
+}
+# Small phones and tablets, so one of each is always in the set
+ANDROID_SMALL = {"Nexus 4", "Nexus 5", "Nexus 5X", "pixel_2", "pixel_3", "pixel_3a", "small_phone"}
+ANDROID_TABLETS = {"Nexus 7", "Nexus 9", "Nexus 10", "pixel_c", "pixel_tablet", "medium_tablet"}
 
 
 def matrix(platform, personas, cwd=ROOT):
@@ -71,6 +97,8 @@ class Matrix(unittest.TestCase):
             if not d.get("increase_contrast") and not d.get("reduce_motion") and not d.get("color_filter") and not d.get("network"):
                 ids[p["platform"]].append(p["id"])
         for platform in ("android", "ios", "web"):
+            if not ids[platform]:   # no persona on that platform
+                continue
             for row in rows(platform, ids[platform][0]):
                 self.assertEqual(row["increase_contrast"], "false")
                 self.assertEqual(row["color_filter"], "")
@@ -240,6 +268,136 @@ class Personas(unittest.TestCase):
                     self.assertIn(d["android_api"], range(29, 37))
                     self.assertTrue(0.8 <= float(d["font_scale"]) <= 2.0)
                     self.assertTrue(d["profile"] and d["name"])
+
+
+class Coverage(unittest.TestCase):
+    """What the persona set must keep covering: one job per persona, so a gap here is a gap in a run."""
+
+    def setUp(self):
+        self.android = [p for p in PERSONAS if p["platform"] == "android"]
+        self.ios = [p for p in PERSONAS if p["platform"] == "ios"]
+
+    def test_every_persona_is_moroccan(self):
+        for p in PERSONAS:
+            with self.subTest(p["id"]):
+                self.assertIn(p["locale"], LOCALES)
+                lat, lon = p["geo"]
+                self.assertTrue(MOROCCO["lat"][0] <= lat <= MOROCCO["lat"][1], f"{lat} is outside Morocco")
+                self.assertTrue(MOROCCO["lon"][0] <= lon <= MOROCCO["lon"][1], f"{lon} is outside Morocco")
+
+    def test_both_platforms_keep_a_full_set(self):
+        self.assertGreaterEqual(len(self.android), 15)
+        self.assertGreaterEqual(len(self.ios), 10)
+        for group in (self.android, self.ios):
+            self.assertEqual({p["device"]["theme"] for p in group}, {"light", "dark"})
+
+    def test_the_four_languages_are_covered_on_both_platforms(self):
+        for group, name in ((self.android, "android"), (self.ios, "ios")):
+            locales = {p["locale"] for p in group}
+            with self.subTest(name):
+                self.assertIn("ar-MA", locales)
+                self.assertIn("fr-MA", locales)
+                self.assertTrue({l for l in locales if l.startswith("en")}, "no English persona")
+        # Darija and Modern Standard Arabic both read ar-MA: only the profile says which
+        profiles = " ".join(p["profile"] for p in PERSONAS)
+        self.assertGreaterEqual(profiles.count("Darija"), 5)
+        self.assertGreaterEqual(profiles.count("Modern Standard Arabic"), 5)
+
+    def test_ages_and_jobs_are_spread(self):
+        ages = []
+        for p in PERSONAS:
+            with self.subTest(p["id"]):
+                found = re.search(r", (\d{2}),", p["profile"])
+                self.assertTrue(found, f"no age in profile: {p['profile']!r}")
+                ages.append(int(found.group(1)))
+        self.assertLess(min(ages), 25, "no young persona")
+        self.assertGreater(max(ages), 65, "no elderly persona")
+
+    def test_android_devices_are_profiles_the_emulator_knows(self):
+        for p in self.android:
+            with self.subTest(p["id"]):
+                self.assertIn(p["device"]["profile"], ANDROID_PROFILES)
+
+    def test_ios_devices_are_models_the_simulator_knows(self):
+        for p in self.ios:
+            with self.subTest(p["id"]):
+                self.assertIn(p["device"]["simulator"], IOS_MODELS)
+
+    def test_android_covers_every_api_level_and_the_font_range(self):
+        self.assertEqual({p["device"]["android_api"] for p in self.android}, set(range(29, 37)))
+        fonts = {float(p["device"]["font_scale"]) for p in self.android}
+        self.assertEqual(min(fonts), 0.8)
+        self.assertEqual(max(fonts), 2.0)
+        self.assertGreaterEqual(len(fonts), 6)
+
+    def test_ios_covers_every_text_size(self):
+        self.assertEqual({p["device"]["text_size"] for p in self.ios}, IOS_TEXT_SIZES)
+
+    def test_small_phones_and_tablets_are_both_in_the_set(self):
+        profiles = {p["device"]["profile"] for p in self.android}
+        self.assertTrue(profiles & ANDROID_SMALL, "no small Android phone")
+        self.assertTrue(profiles & ANDROID_TABLETS, "no Android tablet")
+        models = {p["device"]["simulator"] for p in self.ios}
+        self.assertTrue({m for m in models if m.startswith("iPad")}, "no iPad")
+        self.assertTrue({m for m in models if "SE" in m or "mini" in m}, "no small iPhone")
+
+    def test_every_accessibility_and_network_condition_is_used(self):
+        for f in COLOR_FILTERS:
+            self.assertTrue([p for p in PERSONAS if p["device"].get("color_filter") == f], f)
+        for group, name in ((self.android, "android"), (self.ios, "ios")):
+            with self.subTest(name):
+                self.assertTrue([p for p in group if p["device"].get("color_filter")], "no color filter")
+                self.assertTrue([p for p in group if p["device"].get("increase_contrast")], "no increased contrast")
+        for n in NETWORK_CONDITIONS:
+            self.assertTrue([p for p in self.android if p["device"].get("network") == n], n)
+        self.assertTrue([p for p in self.ios if p["device"].get("reduce_motion")], "no reduced motion")
+
+    def test_each_persona_is_a_distinct_setup(self):
+        setups = [(p["platform"], p["locale"], json.dumps(p["device"], sort_keys=True)) for p in PERSONAS]
+        duplicates = [s for s, n in collections.Counter(setups).items() if n > 1]
+        self.assertEqual(duplicates, [], "two personas would run the exact same job")
+
+    def test_each_persona_says_what_to_check(self):
+        for p in PERSONAS:
+            with self.subTest(p["id"]):
+                self.assertGreater(len(p["goal"]), 40, "goal too vague to drive an agent")
+                self.assertGreater(len(p["profile"]), 40, "profile too thin to play")
+
+
+class Docs(unittest.TestCase):
+    """Every persona a document or a kept trace names must still exist, on the platform it is given to."""
+
+    PLATFORM_OF = {"android_personas": "android", "ios_personas": "ios", "web_personas": "web"}
+
+    def files(self):
+        for pattern in ("*.md", "docs/*.md", "i18n/*/*.md", "i18n/*/docs/*.md"):
+            for f in ROOT.glob(pattern):
+                if f.parts[-2:-1] != ("runs",):   # docs/runs/: records of past runs, with their personas
+                    yield f
+        yield ROOT / ".gitlab-ci.yml"
+
+    def test_persona_ids_in_the_docs_exist(self):
+        known = {p["id"]: p["platform"] for p in PERSONAS}
+        for f in self.files():
+            text = f.read_text(encoding="utf-8")
+            for key, platform in self.PLATFORM_OF.items():
+                for group in re.findall(rf"{key}[=:] ?([a-z0-9_,\-]+)", text):
+                    for pid in group.split(","):
+                        if pid in ("all", "none", ""):
+                            continue
+                        with self.subTest(f"{f.relative_to(ROOT)}: {key}={pid}"):
+                            self.assertEqual(known.get(pid), platform, "unknown persona in a command")
+            for pid in re.findall(r"^\s*PERSONA: ([a-z0-9_-]+)", text, re.M):
+                with self.subTest(f"{f.relative_to(ROOT)}: PERSONA={pid}"):
+                    self.assertIn(pid, known)
+
+    def test_kept_traces_sit_in_a_persona_folder(self):
+        # scripts/replay_set.py reads traces/<app>/<persona>/*.trace.json
+        known = {p["id"] for p in PERSONAS}
+        for folder in sorted((ROOT / "traces").glob("*/*")):
+            if folder.is_dir():
+                with self.subTest(str(folder.relative_to(ROOT))):
+                    self.assertIn(folder.name, known)
 
 
 if __name__ == "__main__":

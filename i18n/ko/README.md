@@ -47,7 +47,7 @@ bash scripts/collect.sh <run id>      # 보고서 복호화, runs/<id>/SUMMARY.m
 
 ```bash
 gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
-  -f android_personas=anna,malik -f ios_personas=clara,jonas
+  -f android_personas=karim,aicha -f ios_personas=yasmine,brahim
 ```
 
 또는 Claude가 설정하도록 할 수 있습니다: `/plugin marketplace add pierridotite/mobile-agent-testers`, 그다음 `/plugin install mobile-agent-testers@mobile-agent-testers`.

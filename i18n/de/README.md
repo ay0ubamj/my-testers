@@ -52,7 +52,7 @@ Danach für deine eigene App:
 
 ```bash
 gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
-  -f android_personas=anna,malik -f ios_personas=clara,jonas
+  -f android_personas=karim,aicha -f ios_personas=yasmine,brahim
 ```
 
 Oder lass Claude das Setup für dich übernehmen: `/plugin marketplace add pierridotite/mobile-agent-testers`, dann `/plugin install mobile-agent-testers@mobile-agent-testers`.

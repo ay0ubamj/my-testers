@@ -1,14 +1,14 @@
 {
   "schema": "ecr.trace/0",
-  "id": "tiny-todo-first-task",
+  "id": "tiny-todo-one-tasks",
   "adapter": {
     "id": "mobile-maestro"
   },
   "persona": {
-    "id": "anna",
-    "profile": "Retired teacher, 68, low patience with jargon.",
-    "goal": "Create her account and add a first task.",
-    "locale": "en-GB",
+    "id": "mehdi",
+    "profile": "Software engineer, 29, from Casablanca, reads English, tries odd inputs on purpose.",
+    "goal": "Find the task about apples.",
+    "locale": "en-US",
     "context": {
       "platform": "android"
     }
@@ -161,50 +161,41 @@
       ]
     },
     {
-      "id": "task-field",
+      "id": "search-field",
       "action": {
         "kind": "tapOn",
         "target": {
-          "text": "New task"
+          "text": "Search"
         }
       },
       "checkpoints": []
     },
     {
-      "id": "task",
+      "id": "search",
+      "intent": "She searches for her apples. One task is left, and the counter says \"1 tasks\".",
       "action": {
         "kind": "inputText",
-        "text": "Buy milk"
-      },
-      "checkpoints": []
-    },
-    {
-      "id": "add",
-      "intent": "She adds the task.",
-      "action": {
-        "kind": "tapOn",
-        "target": {
-          "text": "Add"
-        }
+        "text": "apples"
       },
       "checkpoints": [
         {
-          "id": "task-listed",
+          "id": "apples-found",
           "check": {
             "kind": "visible",
             "target": {
-              "text": "Buy milk"
+              "text": "Buy apples"
             }
           }
         },
         {
-          "id": "five-tasks",
+          "id": "counter-singular",
           "check": {
             "kind": "visible",
             "target": {
-              "text": "5 tasks"
+              "text": "1 task"
             }
-          }
+          },
+          "observed": "failed"
         }
       ]
     }

@@ -27,13 +27,13 @@ print(f"https://github.com/example/app/issues/{{count}}")
 """
 
 RUN_FINDINGS = {
-    "anna": {"score": 6, "issues": [
+    "aicha": {"score": 6, "issues": [
         {"title": "Send button cut at large text", "severity": "major", "screen": "Send", "screens": ["05", "06"]},
         {"title": "Icon buttons have no name", "severity": "minor", "screen": "Home", "screens": ["01"]}]},
-    "noah": {"score": 8, "issues": [
+    "nabil": {"score": 8, "issues": [
         {"title": "send button cut at large text", "severity": "minor", "screen": "Send", "screens": ["04.png"]},
         {"title": "App crashes on rotate | landscape", "severity": "blocker", "screen": "Home", "screens": ["02"]}]},
-    "kenji": {"score": 7, "issues": [
+    "karim": {"score": 7, "issues": [
         {"title": "Icon buttons have no name", "severity": "minor", "screen": "Settings", "screens": ["08"]}]},
 }
 
@@ -84,12 +84,12 @@ class DraftIssuesEndToEnd(unittest.TestCase):
         self.assertIn("=== Draft 1/3 ===", proc.stdout)
         self.assertIn("Title: App crashes on rotate | landscape", proc.stdout)
         self.assertIn("Title: Send button cut at large text", proc.stdout)
-        self.assertIn("`anna`, Small phone, Android 11 (en-GB, x1.3)", proc.stdout)
-        self.assertIn("`noah`, iPhone 16 Pro Max, iOS 18 (en-US, extra-extra-extra-large)", proc.stdout)
+        self.assertIn("`aicha`, Samsung Galaxy A15 class (6.5 in), Android 14 (ar-MA, x1.0)", proc.stdout)
+        self.assertIn("`nabil`, iPad Air 11-inch (M2), iOS 18 (fr-MA, large)", proc.stdout)
         self.assertNotIn("—", proc.stdout)
-        self.assertIn("`anna/results/anna/05.png`", proc.stdout)
-        self.assertIn("`anna/results/anna/06.png`", proc.stdout)
-        self.assertIn("`noah/results/noah/04.png`", proc.stdout)
+        self.assertIn("`aicha/results/aicha/05.png`", proc.stdout)
+        self.assertIn("`aicha/results/aicha/06.png`", proc.stdout)
+        self.assertIn("`nabil/results/nabil/04.png`", proc.stdout)
         self.assertIn("Dry run: 3 draft issues shown, none created.", proc.stdout)
 
     def test_credit_line_and_how_to_remove_it(self):
@@ -132,8 +132,8 @@ class DraftIssuesEndToEnd(unittest.TestCase):
             "--repo", "you/app", "--label", "bug", "--label", "mobile-agent-testers",
         ])
         self.assertIn("**Severity:** major", calls[0]["body"])
-        self.assertIn("`anna/results/anna/05.png`", calls[0]["body"])
-        self.assertIn("`noah/results/noah/04.png`", calls[0]["body"])
+        self.assertIn("`aicha/results/aicha/05.png`", calls[0]["body"])
+        self.assertIn("`nabil/results/nabil/04.png`", calls[0]["body"])
         self.assertIn("https://github.com/example/app/issues/1", proc.stdout)
         self.assertIn("Created 1, skipped 2, failed 0.", proc.stdout)
 
@@ -219,43 +219,43 @@ class ParsingAndEdgeCases(unittest.TestCase):
             draft = draft_issues.build_draft(parsed[1], summarize.personas_by_id(), draft_issues.load_persona_screenshots(run_dir))
             self.assertIn("**Class:** layout and text size", draft["body"])
             self.assertIn("### Agent reports", draft["body"])
-            self.assertIn("`anna/results/anna/05.png`", draft["body"])
-            self.assertIn("`noah/results/noah/04.png`", draft["body"])
+            self.assertIn("`aicha/results/aicha/05.png`", draft["body"])
+            self.assertIn("`nabil/results/nabil/04.png`", draft["body"])
 
     def test_duplicate_titles_and_malformed_rows_are_handled_safely(self):
         md = (
             "# Agent test summary\n\n"
             "| Severity | Issue | Personas | Screen |\n|---|---|---|---|\n"
-            "| minor | Dup bug | 1 (anna) | Home |\n"
-            "| major | dup bug | 1 (noah) | Settings |\n"
+            "| minor | Dup bug | 1 (aicha) | Home |\n"
+            "| major | dup bug | 1 (nabil) | Settings |\n"
             "| broken row without enough cols |\n"
-            "| major |   | 1 (anna) | Home |\n"
+            "| major |   | 1 (aicha) | Home |\n"
         )
         parsed = draft_issues.parse_summary(md)
         self.assertEqual(len(parsed), 1)
         self.assertEqual((parsed[0]["severity"], parsed[0]["personas"], parsed[0]["screens"]),
-                         ("major", ["anna", "noah"], ["Home", "Settings"]))
+                         ("major", ["aicha", "nabil"], ["Home", "Settings"]))
 
     def test_walkthrough_summary_ignores_non_issue_tables(self):
         with tempfile.TemporaryDirectory() as d:
             write_run(d, {
-                "anna": {"score": 5, "goal_reached": "partly", "actions": 20, "issues": [],
+                "aicha": {"score": 5, "goal_reached": "partly", "actions": 20, "issues": [],
                          "improvements": [{"title": "Bigger Send button", "area": "layout", "impact": "high"}]},
-                "noah": {"score": 8, "goal_reached": "yes", "actions": 12,
+                "nabil": {"score": 8, "goal_reached": "yes", "actions": 12,
                          "issues": [{"title": "Typo on home", "severity": "cosmetic", "screen": "Home"}], "improvements": []},
             })
             findings, scores = summarize.load(d)
             md = summarize.render(findings, scores, summarize.group_by_title(findings), False, ([], ""), summarize.load_walkthrough(d))
             parsed = draft_issues.parse_summary(md)
-            self.assertEqual([(p["title"], p["personas"]) for p in parsed], [("Typo on home", ["noah"])])
+            self.assertEqual([(p["title"], p["personas"]) for p in parsed], [("Typo on home", ["nabil"])])
 
     def test_path_traversal_in_findings_screenshots_is_sanitized(self):
         with tempfile.TemporaryDirectory() as d:
             run_dir = Path(d)
-            write_run(run_dir, {"anna": {"score": 5, "issues": [
+            write_run(run_dir, {"aicha": {"score": 5, "issues": [
                 {"title": "Bad path", "severity": "minor", "screen": "Home",
                  "screens": ["../../secret.txt", "/etc/passwd", "..", ".hidden", "07"]}]}})
-            self.assertEqual(draft_issues.load_persona_screenshots(run_dir)[("anna", "bad path")], ["anna/results/anna/07.png"])
+            self.assertEqual(draft_issues.load_persona_screenshots(run_dir)[("aicha", "bad path")], ["aicha/results/aicha/07.png"])
 
     def test_create_issue_handles_missing_repo_file_not_found_and_timeout(self):
         draft = {"title": "Bug", "body": "Body\n"}

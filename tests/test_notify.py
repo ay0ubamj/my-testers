@@ -65,9 +65,9 @@ class Message(unittest.TestCase):
         lines = text.splitlines()
         self.assertEqual(lines[0], "Agent test run: 3 distinct bugs from 5 reports by 3 personas, "
                                    "average score 7.0/10.")
-        self.assertIn("[blocker] App crashes on rotate | landscape (1: noah)", lines[1])
-        self.assertIn("(2: anna, noah)", lines[2])
-        self.assertIn("(2: anna, kenji)", lines[3])
+        self.assertIn("[blocker] App crashes on rotate | landscape (1: nabil)", lines[1])
+        self.assertIn("(2: aicha, nabil)", lines[2])
+        self.assertIn("(2: aicha, karim)", lines[3])
 
     def test_only_the_top_ones(self):
         text = notify.message(self.findings, self.scores, top=1)
@@ -104,7 +104,7 @@ class Post(unittest.TestCase):
         self.assertNotIn("fake-token", shown)
 
     def test_titles_cannot_mention_the_channel(self):
-        findings = [{"id": 1, "persona": "anna", "severity": "major",
+        findings = [{"id": 1, "persona": "aicha", "severity": "major",
                      "title": "Tap @everyone and <!channel> & confirm", "screen": ""}]
         text = notify.message(findings, [])
         self.assertIn("@everyone", text)

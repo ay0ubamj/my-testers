@@ -4,7 +4,7 @@
 
 ```bash
 gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
-  -f android_personas=anna,malik -f ios_personas=clara,jonas
+  -f android_personas=karim,aicha -f ios_personas=yasmine,brahim
 ```
 
 | المُدخل | |
@@ -14,7 +14,7 @@ gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
 | ‎`android_personas`‎، ‎`ios_personas`‎ | معرّفات من [personas.json](../../../personas.json)، هاتف لكل واحد، أو ‎`all`‎، أو ‎`none`‎ لتخطّي منصة. 20 شخصية جاهزة: 14 لغة، ومن اليمين إلى اليسار، وأجهزة لوحية، ونص من الصغير إلى أكبر حجم لإمكانية الوصول، وتباين مرتفع، وحركة مخفّضة، ومرشّح لعمى الألوان، وشبكة متقطّعة |
 | ‎`brief`‎ | تعليمات الوكيل: [AGENT_BRIEF.md](../../../AGENT_BRIEF.md) للاستكشاف، و[briefs/improve.md](../../../briefs/improve.md) لتقرير تحسينات، و[briefs/map.md](../../../briefs/map.md) لإيجاد كل شاشة لخريطة [لوحة التحكم](../../../docs/dashboard.md)، أو تعليماتك الخاصة لميزة واحدة |
 | ‎`bug_report`‎ | خطأ يُعاد إنتاجه بدل الاستكشاف: مشكلة (‎`owner/repo#123`‎ أو رابطها) أو الخطوات نصًّا. يتّبعه كل وكيل على جهازه ([briefs/reproduce.md](../../../briefs/reproduce.md)) |
-| ‎`web_personas`‎، ‎`web_url`‎ | معرّفات شخصيات الويب (‎`tom`‎، ‎`amelie`‎، ‎`lena`‎، ‎`arjun`‎)، أو ‎`all`‎، أو ‎`none`‎ (الافتراضي)، وعنوان الموقع المراد اختباره. تحتفظ المنصات الأخرى بقيمها الافتراضية، لذا اضبط ‎`android_personas=none`‎ و‎`ios_personas=none`‎ لتشغيل على الويب فقط. |
+| ‎`web_personas`‎، ‎`web_url`‎ | معرّفات شخصيات الويب، أو ‎`all`‎، أو ‎`none`‎ (الافتراضي)، وعنوان الموقع المراد اختباره. تحتفظ المنصات الأخرى بقيمها الافتراضية، لذا اضبط ‎`android_personas=none`‎ و‎`ios_personas=none`‎ لتشغيل على الويب فقط. |
 | ‎`model`‎، ‎`llm_base_url`‎ | ‎`sonnet`‎ افتراضيًا، و‎`haiku`‎ لإنفاق أقل، أو أي API متوافق مع Anthropic مع مفتاحه في سرّ ‎`LLM_API_KEY`‎ ([docs/cheaper-models.md](../../../docs/cheaper-models.md)) |
 | ‎`framework`‎ | ‎`auto`‎ (افتراضي) أو فرض أحد الأطر أدناه |
 | ‎`android_build`‎ + ‎`apk_path`‎، ‎`ios_build`‎ + ‎`ios_app_path`‎ | أمر البناء الخاص بك، أو تنزيل تطبيق مبني مسبقًا (المسارات نسبةً إلى ‎`app_dir`‎) |

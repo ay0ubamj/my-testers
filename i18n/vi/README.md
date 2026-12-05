@@ -51,7 +51,7 @@ Sau đó, trên ứng dụng của bạn:
 
 ```bash
 gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
-  -f android_personas=anna,malik -f ios_personas=clara,jonas
+  -f android_personas=karim,aicha -f ios_personas=yasmine,brahim
 ```
 
 Hoặc để Claude cài đặt cho ứng dụng của bạn:

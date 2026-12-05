@@ -2,19 +2,21 @@
 
 English · [简体中文](../i18n/zh-CN/docs/configuration.md) · [日本語](../i18n/ja/docs/configuration.md) · [Español](../i18n/es/docs/configuration.md) · [Português](../i18n/pt-BR/docs/configuration.md) · [Tiếng Việt](../i18n/vi/docs/configuration.md) · [Türkçe](../i18n/tr/docs/configuration.md) · [Deutsch](../i18n/de/docs/configuration.md) · [हिन्दी](../i18n/hi/docs/configuration.md) · [한국어](../i18n/ko/docs/configuration.md) · [العربية](../i18n/ar/docs/configuration.md)
 
+Ready-made commands per scenario (languages, text sizes, tablets, bad network, comparing two versions): [commands.md](commands.md).
+
 ```bash
 gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
-  -f android_personas=anna,malik -f ios_personas=clara,jonas
+  -f android_personas=karim,aicha -f ios_personas=yasmine,brahim
 ```
 
 | Input | |
 |---|---|
 | `source_repo`, `ref` | App repo and branch (empty = this repo). Private repo: add a read-only `SOURCE_REPO_TOKEN` secret |
 | `app_dir`, `app_id` | App folder, Android package / iOS bundle id (if the other platform uses another id, it is read from its built app) |
-| `android_personas`, `ios_personas` | Ids from [personas.json](../personas.json), one phone each, `all`, or `none` to skip a platform. 20 ready: 14 languages, right to left, tablets, text from small to the largest accessibility size, increased contrast, reduced motion, a color blindness filter and a flaky network |
+| `android_personas`, `ios_personas` | Ids from [personas.json](../personas.json), one phone each, `all`, or `none` to skip a platform. 40 ready, all from Morocco (25 Android, 15 iOS): Darija, Arabic, French and English, right to left, ages 17 to 73 and every social category, screens from 4.7 inches to a foldable and 10-inch tablets, every Android from 10 to 16 (API 29 to 36) and iOS 18, font scale 0.8 to 2.0, all twelve iOS text sizes, increased contrast, reduced motion, the three color blindness filters, a slow and a flaky network. `all` is one job per persona, so pick a subset to spend less. [tests/test_matrix.py](../tests/test_matrix.py) holds that coverage: it fails if a language, screen size, API level, text size, filter or network condition is dropped, or if a device name is one the emulator does not know |
 | `brief` | Agent instructions: [AGENT_BRIEF.md](../AGENT_BRIEF.md) to explore, [briefs/improve.md](../briefs/improve.md) for an improvement report, [briefs/map.md](../briefs/map.md) to find every screen for the [dashboard](dashboard.md) map, or your own for one feature |
 | `bug_report` | A bug to reproduce instead of exploring: an issue (`owner/repo#123` or its URL) or the steps as text. Each agent follows it on its own device ([briefs/reproduce.md](../briefs/reproduce.md)) |
-| `web_personas`, `web_url` | Ids of web personas (`tom`, `amelie`, `lena`, `arjun`), `all`, or `none` (default), and the address of the site to test. The other platforms keep their defaults, so set `android_personas=none` and `ios_personas=none` for a web-only run. |
+| `web_personas`, `web_url` | Ids of web personas, `all`, or `none` (default), and the address of the site to test. [personas.json](../personas.json) ships none: this fork tests Android and iOS only, so add a `"platform": "web"` persona first if you want a web run. |
 | `model`, `llm_base_url` | `sonnet` by default, `haiku` to spend less, or any Anthropic-compatible API with its key in an `LLM_API_KEY` secret ([docs/cheaper-models.md](cheaper-models.md)) |
 | `framework` | `auto` (default) or force one of the frameworks below |
 | `android_build` + `apk_path`, `ios_build` + `ios_app_path` | Your own build command, or a download of a prebuilt app (paths relative to `app_dir`) |

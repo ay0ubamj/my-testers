@@ -4,7 +4,7 @@
 
 ```bash
 gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
-  -f android_personas=anna,malik -f ios_personas=clara,jonas
+  -f android_personas=karim,aicha -f ios_personas=yasmine,brahim
 ```
 
 | Eingabe | |
@@ -14,7 +14,7 @@ gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
 | `android_personas`, `ios_personas` | IDs aus [personas.json](../../../personas.json), jeweils ein Smartphone, `all` oder `none` zum Überspringen einer Plattform. 20 fertig: 14 Sprachen, rechts nach links, Tablets, Text von klein bis zur größten Barrierefreiheitsgröße, erhöhter Kontrast, reduzierte Bewegung, ein Farbenblindheitsfilter und ein wackeliges Netzwerk |
 | `brief` | Agenten-Anweisungen: [AGENT_BRIEF.md](../../../AGENT_BRIEF.md) zum Erkunden, [briefs/improve.md](../../../briefs/improve.md) für einen Verbesserungsbericht, [briefs/map.md](../../../briefs/map.md), um jeden Bildschirm für die [Dashboard](../../../docs/dashboard.md)-Karte zu finden, oder eigene für ein Feature |
 | `bug_report` | Ein Bug zum Reproduzieren statt Erkunden: ein Issue (`owner/repo#123` oder seine URL) oder die Schritte als Text. Jeder Agent folgt ihm auf seinem eigenen Gerät ([briefs/reproduce.md](../../../briefs/reproduce.md)) |
-| `web_personas`, `web_url` | IDs der Web-Personas (`tom`, `amelie`, `lena`, `arjun`), `all` oder `none` (Standard), und die Adresse der zu testenden Website. Die anderen Plattformen behalten ihre Standards, also setze `android_personas=none` und `ios_personas=none` für einen reinen Web-Lauf. |
+| `web_personas`, `web_url` | IDs der Web-Personas, `all` oder `none` (Standard), und die Adresse der zu testenden Website. Die anderen Plattformen behalten ihre Standards, also setze `android_personas=none` und `ios_personas=none` für einen reinen Web-Lauf. |
 | `model`, `llm_base_url` | Standard `sonnet`, `haiku` zum Sparen, oder jede Anthropic-kompatible API mit ihrem Key in einem `LLM_API_KEY`-Secret ([docs/cheaper-models.md](../../../docs/cheaper-models.md)) |
 | `framework` | `auto` (Standard) oder erzwinge eines der Frameworks unten |
 | `android_build` + `apk_path`, `ios_build` + `ios_app_path` | Dein eigener Build-Befehl oder der Download einer vorab gebauten App (Pfade relativ zu `app_dir`) |

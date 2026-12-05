@@ -18,8 +18,8 @@ The trace is in the format of [Explore-Compile-Replay](https://github.com/pierri
 ```bash
 bash scripts/collect.sh <run id>                       # decrypts the results into runs/<run id>/
 git clone https://github.com/pierridotite/explore-compile-replay && cd explore-compile-replay && pnpm install
-pnpm ecr compile ../runs/<run id>/anna/trace.json --adapter packages/adapter-maestro/src/index.ts
-maestro test -e TEXT_1="..." ../runs/<run id>/anna/anna-<date>.flow.yaml
+pnpm ecr compile ../runs/<run id>/karim/trace.json --adapter packages/adapter-maestro/src/index.ts
+maestro test -e TEXT_1="..." ../runs/<run id>/karim/karim-<date>.flow.yaml
 ```
 
 ## Replay it right after the run
@@ -27,10 +27,10 @@ maestro test -e TEXT_1="..." ../runs/<run id>/anna/anna-<date>.flow.yaml
 With `-f replay_path=true`, each Android tester's path is replayed on the same phone as soon as the agent is done, with no model:
 
 ```bash
-gh workflow run agent-testers.yml -f android_personas=anna -f ios_personas=none -f replay_path=true
+gh workflow run agent-testers.yml -f android_personas=karim -f ios_personas=none -f replay_path=true
 ```
 
-The run page says how it went in one line, for example `replay: pass, 22 steps with no model in 41 s` or `replay: stopped at step 7 of 22 (target_not_found, tapOn by name, after tapOn by name, eraseText, inputText), after 38 s`: the step, why, its kind and the kinds of the three steps before it. It never prints a text of your app. Three more files join the encrypted results: the compiled flow (`anna-<date>.flow.yaml`), `replay.json` (the status, the step where it stopped and why) and `replay.txt` (everything the tools printed), plus what Maestro kept in `replay-debug/`.
+The run page says how it went in one line, for example `replay: pass, 22 steps with no model in 41 s` or `replay: stopped at step 7 of 22 (target_not_found, tapOn by name, after tapOn by name, eraseText, inputText), after 38 s`: the step, why, its kind and the kinds of the three steps before it. It never prints a text of your app. Three more files join the encrypted results: the compiled flow (`karim-<date>.flow.yaml`), `replay.json` (the status, the step where it stopped and why) and `replay.txt` (everything the tools printed), plus what Maestro kept in `replay-debug/`.
 
 The replay runs with the model keys taken out of its environment ([scripts/ecr_replay.py](../scripts/ecr_replay.py)), and a replay that stops never fails the run. It adds a few minutes to each tester: installing Maestro, then the replay itself.
 
@@ -43,7 +43,7 @@ When a replay stops, the app may have shown something else the second time (an a
 A trace kept in the repository can be replayed many times on the phone of a persona, with no agent and no model key in the job:
 
 ```bash
-gh workflow run agent-testers.yml -f android_personas=malik -f ios_personas=none \
+gh workflow run agent-testers.yml -f android_personas=mehdi -f ios_personas=none \
   -f replay_traces=traces/demo-app -f replay_times=20
 ```
 
@@ -64,7 +64,7 @@ Before each replay of a trace that starts with `launchApp` and `clearState`, the
 When the app changed and a kept trace no longer replays as recorded, the agent can propose a new action for the step where it stopped. This uses your model credit:
 
 ```bash
-gh workflow run agent-testers.yml -f android_personas=malik -f ios_personas=none \
+gh workflow run agent-testers.yml -f android_personas=mehdi -f ios_personas=none \
   -f replay_traces=traces/demo-app -f replay_times=3 -f repair=3
 ```
 

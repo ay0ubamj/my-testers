@@ -49,7 +49,7 @@ bash scripts/collect.sh <run id>      # 解密报告并归并重复项：runs/<i
 
 ```bash
 gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
-  -f android_personas=anna,malik -f ios_personas=clara,jonas
+  -f android_personas=karim,aicha -f ios_personas=yasmine,brahim
 ```
 
 或者让 Claude 为你的应用完成设置：

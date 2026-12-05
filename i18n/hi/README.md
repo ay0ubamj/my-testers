@@ -51,7 +51,7 @@ bash scripts/collect.sh <run id>      # रिपोर्ट decrypt करत�
 
 ```bash
 gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
-  -f android_personas=anna,malik -f ios_personas=clara,jonas
+  -f android_personas=karim,aicha -f ios_personas=yasmine,brahim
 ```
 
 या Claude से खुद सेटअप करवाएँ: `/plugin marketplace add pierridotite/mobile-agent-testers`, फिर `/plugin install mobile-agent-testers@mobile-agent-testers`।

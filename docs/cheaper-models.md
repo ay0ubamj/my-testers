@@ -24,7 +24,7 @@ Claude Code can talk to any API that speaks Anthropic's Messages format. Several
 
 ```bash
 gh workflow run agent-testers.yml -f llm_base_url=https://openrouter.ai/api -f model=<a model with image input> \
-  -f android_personas=anna -f ios_personas=none
+  -f android_personas=karim -f ios_personas=none
 ```
 
 | Provider | `llm_base_url` | Image input |
@@ -73,6 +73,6 @@ Haiku takes more turns and more screenshots for the same mission, and still cost
 
 With `map=robot+haiku` (Android, [docs/dashboard.md](dashboard.md)), the robot maps what it can with no model, Claude Haiku tries the forms the robot could not pass, and your `model` (Sonnet by default) is called only when Haiku opened no screen the robot had not found. `map-stats.json` keeps the cost of each try apart. How often Haiku gets through a form on its own has not been measured yet.
 
-- Fewer phones: pick the devices that matter to you (`-f android_personas=anna,malik`).
+- Fewer phones: pick the devices that matter to you (`-f android_personas=karim,aicha`).
 - Shorter sessions: your brief can lower the budget of about 30 actions.
 - The summary calls no model by default. With `SUMMARY_GROUPING=1` it groups duplicates with your local `claude` CLI, and `SUMMARY_MODEL=haiku` makes that call cheaper.
